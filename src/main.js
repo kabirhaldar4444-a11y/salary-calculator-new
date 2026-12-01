@@ -46,6 +46,7 @@ const output = {
   compositionLegend: document.querySelector("#composition-legend"),
   reconciledPill: document.querySelector("#reconciled-pill"),
   pfFields: document.querySelector("#pf-fields"),
+  pfCeilingField: document.querySelector("#pf-ceiling-field"),
 };
 
 let currentResult = calculateSalary(DEFAULT_INPUTS);
@@ -154,13 +155,16 @@ function render() {
       : "At or below the 50% review threshold used in the source sheet";
   output.pfMonthlyWage.textContent = formatMoney(currentResult.pfMonthlyWage, true);
   output.pfWageMessage.textContent = inputs.pfApplicable
-    ? inputs.pfHigherWages
-      ? "Full monthly basic wage used"
-      : `Capped at ${formatMoney(inputs.pfCeiling)} per month`
+    ? currentResult.isPfContributionCapped
+      ? `Effective wage for ${formatMoney(inputs.pfMonthlyCap)}/mo PF cap (each)`
+      : inputs.pfHigherWages
+        ? `Full monthly basic wage (max ${formatMoney(inputs.pfMonthlyCap)}/mo PF each)`
+        : `Capped at ${formatMoney(inputs.pfCeiling)}/mo ceiling (max ${formatMoney(inputs.pfMonthlyCap)}/mo PF each)`
     : "PF is not included";
   output.annualGratuity.textContent = formatMoney(currentResult.gratuityAnnual, true);
   output.projectBonus.textContent = formatMoney(inputs.projectBonus);
   output.pfFields.classList.toggle("is-disabled", !inputs.pfApplicable);
+  output.pfCeilingField.classList.toggle("is-disabled", inputs.pfApplicable && inputs.pfHigherWages);
   output.reconciledPill.textContent = Math.abs(currentResult.ctcDifference) < 0.01 ? "Reconciled" : "Review totals";
   output.reconciledPill.classList.toggle("is-warning", Math.abs(currentResult.ctcDifference) >= 0.01);
 

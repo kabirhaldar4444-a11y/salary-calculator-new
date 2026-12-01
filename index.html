@@ -125,19 +125,29 @@
                     </span>
                   </label>
 
-                  <label class="field" for="pfCeiling">
-                    <span>Monthly wage ceiling</span>
+                  <label class="field" for="pfMonthlyCap">
+                    <span>Max monthly PF (each)</span>
                     <span class="money-input compact">
                       <span aria-hidden="true">₹</span>
-                      <input id="pfCeiling" name="pfCeiling" type="number" min="0" step="500" />
+                      <input id="pfMonthlyCap" name="pfMonthlyCap" type="number" min="0" step="100" />
                     </span>
+                    <small>Employee &amp; employer cap</small>
                   </label>
                 </div>
+
+                <label class="field" id="pf-ceiling-field" for="pfCeiling">
+                  <span>Monthly wage ceiling</span>
+                  <span class="money-input compact">
+                    <span aria-hidden="true">₹</span>
+                    <input id="pfCeiling" name="pfCeiling" type="number" min="0" step="500" />
+                  </span>
+                  <small>Used when PF on higher wages is off</small>
+                </label>
 
                 <label class="toggle-row inset" for="pfHigherWages">
                   <span>
                     <strong>PF on higher wages</strong>
-                    <small>Use full basic wage instead of the ceiling</small>
+                    <small>Use full basic wage (still subject to max monthly PF)</small>
                   </span>
                   <input id="pfHigherWages" name="pfHigherWages" type="checkbox" role="switch" />
                 </label>

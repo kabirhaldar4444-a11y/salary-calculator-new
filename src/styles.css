@@ -445,8 +445,10 @@ input[type="checkbox"]:focus-visible {
   transition: opacity 160ms ease;
 }
 
-.conditional-fields.is-disabled {
+.conditional-fields.is-disabled,
+.field.is-disabled {
   opacity: 0.45;
+  transition: opacity 160ms ease;
 }
 
 .inset {
